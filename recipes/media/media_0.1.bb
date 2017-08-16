@@ -18,9 +18,12 @@ DEPENDS += "av-frameworks"
 DEPENDS += "glib-2.0"
 DEPENDS += "mm-video-noship"
 
+# 8017 need display-hal-linux to compile
+DEPENDS_append_apq8017 += "display-hal-linux"
+
 # 8909 don't need dispaly-ha to compile.
 DEPENDS_remove_msm8909 = "display-hal mm-video-noship"
-DEPENDS_remove_apq8017 = "display-hal mm-video-noship adreno200"
+DEPENDS_remove_apq8017 = "display-hal mm-video-noship"
 
 # configure features
 EXTRA_OECONF_append =" --enable-use-glib="yes""
@@ -30,6 +33,7 @@ EXTRA_OECONF_append =" --enable-target-uses-media-extensions="no""
 EXTRA_OECONF_append_msm8909 =" --enable-targets-that-use-flag-msm8226="yes""
 EXTRA_OECONF_append_msm8916 =" --enable-targets-that-use-flag-msm8226="yes""
 EXTRA_OECONF_append_msm8953 =" --enable-build-mm-video="yes""
+EXTRA_OECONF_append_apq8017 =" --enable-build-mm-video="yes""
 EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-pq="yes""
 EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-adsp-pq="yes""
