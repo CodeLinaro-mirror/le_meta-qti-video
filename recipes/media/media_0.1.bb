@@ -10,13 +10,17 @@ SRC_URI = "file://hardware/qcom/media/"
 SRC_URI  += "file://msm8953-version.sh"
 
 S = "${WORKDIR}/hardware/qcom/media"
+def get_platform(d):
+    if d.getVar('BASEMACHINE', True) == 'apq8098':
+        return ""
+    else:
+        return "adreno200 mm-video-noship"
 
-DEPENDS = "adreno200"
 DEPENDS += "display-hal"
 DEPENDS += "system-media"
 DEPENDS += "av-frameworks"
 DEPENDS += "glib-2.0"
-DEPENDS += "mm-video-noship"
+DEPENDS += "${@get_platform(d)}"
 
 # 8017 need display-hal-linux to compile
 DEPENDS_append_apq8017 += "display-hal-linux"
