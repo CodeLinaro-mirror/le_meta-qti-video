@@ -17,13 +17,16 @@ DEPENDS += "system-media"
 DEPENDS += "av-frameworks"
 DEPENDS += "glib-2.0"
 DEPENDS += "mm-video-noship"
+DEPENDS += "libcutils"
 
 # 8017 need display-hal-linux to compile
 DEPENDS_append_apq8017 += "display-hal-linux"
 
 # 8909 don't need dispaly-ha to compile.
-DEPENDS_remove_msm8909 = "display-hal mm-video-noship"
+DEPENDS_remove_msm8909 = "display-hal mm-video-noship av-frameworks adreno200"
 DEPENDS_remove_apq8017 = "display-hal mm-video-noship"
+
+RDEPENDS_${PN} = "system-media glib-2.0 libcutils"
 
 # configure features
 EXTRA_OECONF_append =" --enable-use-glib="yes""
