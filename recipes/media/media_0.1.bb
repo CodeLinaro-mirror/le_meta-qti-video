@@ -12,15 +12,15 @@ SRC_URI  += "file://msm8953-version.sh"
 S = "${WORKDIR}/hardware/qcom/media"
 
 DEPENDS = "adreno200"
-DEPENDS += "display-hal"
+DEPENDS += "display-hal-linux"
 DEPENDS += "system-media"
 DEPENDS += "av-frameworks"
 DEPENDS += "glib-2.0"
-DEPENDS += "mm-video-noship"
 DEPENDS += "libcutils"
+DEPENDS += "media-headers"
+DEPENDS += "libutils"
 DEPENDS += "binder"
 DEPENDS += "system-core"
-DEPENDS += "media-headers"
 
 # 8017 need display-hal-linux to compile
 DEPENDS_append_apq8017 += "display-hal-linux"
@@ -29,11 +29,7 @@ DEPENDS_append_apq8017 += "display-hal-linux"
 DEPENDS_remove_msm8909 = "display-hal mm-video-noship av-frameworks adreno200"
 DEPENDS_remove_apq8017 = "display-hal mm-video-noship"
 
-RDEPENDS_${PN} = "system-media glib-2.0 libcutils"
-RDEPENDS_${PN} += "libcutils system-core libnl adreno libnl-genl binder display-hal"
-
-KERNELVERSION = "${@base_read_file('${STAGING_KERNEL_BUILDDIR}/kernel-abiversion')}"
-MAJOR_KV = "${@d.getVar('KERNELVERSION',1).split('.')[0]}.${@d.getVar('KERNELVERSION',1).split('.')[1]}"
+RDEPENDS_${PN} += "system-media glib-2.0 libcutils libutils system-core binder"
 
 # configure features
 EXTRA_OECONF_append =" --enable-use-glib="yes""
@@ -45,9 +41,11 @@ EXTRA_OECONF_append_msm8909 =" --enable-targets-that-use-flag-msm8226="yes""
 EXTRA_OECONF_append_msm8916 =" --enable-targets-that-use-flag-msm8226="yes""
 EXTRA_OECONF_append_msm8953 =" --enable-build-mm-video="yes""
 EXTRA_OECONF_append_apq8017 =" --enable-build-mm-video="yes""
-#EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-pq="yes""
+EXTRA_OECONF_append_qcs605 =" --enable-build-mm-video="yes""
+EXTRA_OECONF_append_qcs605 =" --enable-target-qcs605="yes""
+EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-pq="yes""
 EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-vqzip="yes""
-#EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-adsp-pq="yes""
+EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-adsp-pq="yes""
 EXTRA_OECONF_append_msm8996 =" --enable-build-mm-video="yes""
 EXTRA_OECONF_append_msm8996 =" --enable-is-ubwc-supported="yes""
 EXTRA_OECONF_append_msm8996 =" --enable-targets-that-support-pq="yes""
@@ -55,6 +53,7 @@ EXTRA_OECONF_append_msm8996 =" --enable-master-side-cp-target-list="yes""
 EXTRA_OECONF_append_msm8996 =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msm8998 =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msmcobalt =" --enable-is-ubwc-supported="yes""
+EXTRA_OECONF_append =" --enable-targets-use-libgbm="yes""
 
 # configure headers
 EXTRA_OECONF_append =" --with-glib"
@@ -73,6 +72,7 @@ EXTRA_OECONF_append =" --with-libpqstats-headers=${STAGING_INCDIR}/libpqstats/"
 EXTRA_OECONF_append =" --with-libvqzipstats-headers=${STAGING_INCDIR}/libvqzip/"
 EXTRA_OECONF_append =" --with-sanitized-headers=${STAGING_KERNEL_BUILDDIR}/usr/include"
 EXTRA_OECONF_append =" --with-display-headers=${STAGING_INCDIR}/qcom/display"
+EXTRA_OECONF_append =" --with-media-headers=${STAGING_INCDIR}/media-headers"
 
 FILES_${PN}-dbg  = "${libdir}/.debug/*"
 FILES_${PN}      = "${libdir}/*.so ${libdir}/*.so.* ${libdir}/*.so.*.*.* ${sysconfdir}/* ${bindir}/* ${libdir}/pkgconfig/*"
@@ -80,13 +80,10 @@ FILES_${PN}-dev  = "${libdir}/*.la ${includedir}"
 
 do_install_append() {
     oe_runmake DESTDIR="${D}/" LIBVER="${LV}" install
-    mkdir -p ${STAGING_INCDIR}/mm-core
-    mkdir -p ${STAGING_INCDIR}/libstagefrighthw
-    install -d ${D}/usr/include/mm-core
-    install -d ${D}/usr/include/libstagefrighthw
-    install -m 0644 ${S}/mm-core/inc/*.h -D ${D}${includedir}/mm-core
-#    install -m 0644 ${S}/mm-core/inc/OMX_VideoExt.h -D ${D}${includedir}/mm-core/OMX_VideoExt.h
-    install -m 0644 ${S}/libstagefrighthw/*.h -D ${D}${includedir}/libstagefrighthw
+    mkdir -p ${D}${includedir}/mm-core
+    mkdir -p ${D}${includedir}/libstagefrighthw
+    install -m 0644 ${S}/mm-core/inc/*.h ${D}${includedir}/mm-core
+    install -m 0644 ${S}/libstagefrighthw/*.h ${D}${includedir}/libstagefrighthw
 }
 
 do_install_append_apq8053() {
