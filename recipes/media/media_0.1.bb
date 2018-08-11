@@ -28,6 +28,7 @@ DEPENDS_append_apq8017 += "display-hal-linux"
 # 8909 don't need dispaly-ha to compile.
 DEPENDS_remove_msm8909 = "display-hal mm-video-noship av-frameworks adreno200"
 DEPENDS_remove_apq8017 = "display-hal mm-video-noship"
+DEPENDS_remove_sda845 = "display-hal display-hal-linux mm-video-noship av-frameworks adreno200"
 
 RDEPENDS_${PN} += "system-media glib-2.0 libcutils libutils system-core binder"
 
@@ -77,6 +78,13 @@ EXTRA_OECONF_append =" --with-media-headers=${STAGING_INCDIR}/media-headers"
 FILES_${PN}-dbg  = "${libdir}/.debug/*"
 FILES_${PN}      = "${libdir}/*.so ${libdir}/*.so.* ${libdir}/*.so.*.*.* ${sysconfdir}/* ${bindir}/* ${libdir}/pkgconfig/*"
 FILES_${PN}-dev  = "${libdir}/*.la ${includedir}"
+
+do_configure_prepend(){
+    if [ ! -d "${STAGING_DIR_TARGET}/usr/lib" ]; then
+        mkdir ${STAGING_DIR_TARGET}/usr/lib
+        cp ${STAGING_LIBDIR}/*.o ${STAGING_DIR_TARGET}/usr/lib
+    fi
+}
 
 do_install_append() {
     oe_runmake DESTDIR="${D}/" LIBVER="${LV}" install
