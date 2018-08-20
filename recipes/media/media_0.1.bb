@@ -21,16 +21,23 @@ DEPENDS += "media-headers"
 DEPENDS += "libutils"
 DEPENDS += "binder"
 DEPENDS += "system-core"
+DEPENDS += "libui"
 
 # 8017 need display-hal-linux to compile
 DEPENDS_append_apq8017 += "display-hal-linux"
 
+# sda845 use display-hal
+DEPENDS_append_sda845  += "display-hal"
+DEPENDS_remove_sda845  = "display-hal-linux"
+
 # 8909 don't need dispaly-ha to compile.
 DEPENDS_remove_msm8909 = "display-hal mm-video-noship av-frameworks adreno200"
 DEPENDS_remove_apq8017 = "display-hal mm-video-noship"
-DEPENDS_remove_sda845 = "display-hal display-hal-linux mm-video-noship av-frameworks adreno200"
+DEPENDS_remove_sda845 = "display-hal-linux"
 
-RDEPENDS_${PN} += "system-media glib-2.0 libcutils libutils system-core binder"
+RDEPENDS_${PN} += "system-media glib-2.0 libcutils libutils system-core binder display-hal libui"
+
+CPPFLAGS_append_sda845 += "-I${STAGING_INCDIR}/media/hardware"
 
 # configure features
 EXTRA_OECONF_append =" --enable-use-glib="yes""
@@ -44,6 +51,8 @@ EXTRA_OECONF_append_msm8953 =" --enable-build-mm-video="yes""
 EXTRA_OECONF_append_apq8017 =" --enable-build-mm-video="yes""
 EXTRA_OECONF_append_qcs605 =" --enable-build-mm-video="yes""
 EXTRA_OECONF_append_qcs605 =" --enable-target-qcs605="yes""
+EXTRA_OECONF_append_sda845 =" --enable-build-mm-video="yes""
+EXTRA_OECONF_append_sda845 =" --enable-target-sdm845="yes""
 EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-pq="yes""
 EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-adsp-pq="yes""
@@ -55,6 +64,7 @@ EXTRA_OECONF_append_msm8996 =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msm8998 =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msmcobalt =" --enable-is-ubwc-supported="yes""
 EXTRA_OECONF_append =" --enable-targets-use-libgbm="yes""
+EXTRA_OECONF_remove_sda845  =" --enable-targets-use-libgbm="yes""
 
 # configure headers
 EXTRA_OECONF_append =" --with-glib"
@@ -90,8 +100,10 @@ do_install_append() {
     oe_runmake DESTDIR="${D}/" LIBVER="${LV}" install
     mkdir -p ${D}${includedir}/mm-core
     mkdir -p ${D}${includedir}/libstagefrighthw
+    mkdir -p ${D}${includedir}/libc2dcolorconvert
     install -m 0644 ${S}/mm-core/inc/*.h ${D}${includedir}/mm-core
     install -m 0644 ${S}/libstagefrighthw/*.h ${D}${includedir}/libstagefrighthw
+    install -m 0644 ${S}/libc2dcolorconvert/*.h ${D}${includedir}/libc2dcolorconvert
 }
 
 do_install_append_apq8053() {
