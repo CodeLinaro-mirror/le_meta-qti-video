@@ -110,6 +110,10 @@ do_install_append_apq8053() {
     install -m 0755 ${WORKDIR}/msm8953-version.sh -D ${D}${sysconfdir}/init.d/msm8953-version.sh
 }
 
+do_install_append_sda845() {
+    install -m 0644 ${S}/conf_files/sdm845/system_properties.xml -D ${D}/vendor/etc/system_properties.xml
+}
+
 pkg_postinst_${PN}_apq8053 () {
     [ -n "$D" ] && OPT="-r $D" || OPT="-s"
     # remove all rc.d-links potentially created from alternatives
