@@ -1,6 +1,6 @@
 # VIDEO Packages
 
-# Following packages support only 32-bit compilation.
-# When 32-bit multilib is enabled, compile them with lib32- prefix.
+# Following packages support  32-bit 64-bit compilation.
 
+IMAGE_INSTALL += "media"
 IMAGE_INSTALL += "${@bb.utils.contains('MULTILIB_VARIANTS', 'lib32', 'lib32-media', 'media', d)}"
