@@ -16,15 +16,18 @@ DEPENDS += "display-hal"
 DEPENDS += "system-media"
 DEPENDS += "av-frameworks"
 DEPENDS += "glib-2.0"
+#DEPENDS +="mm-video-prop-ship"
 DEPENDS += "mm-video-noship"
 DEPENDS += "libcutils"
 
 # 8017 need display-hal-linux to compile
 DEPENDS_append_apq8017 += "display-hal-linux"
+DEPENDS_append_qcs40x  += "display-hal-linux"
 
 # 8909 don't need dispaly-ha to compile.
 DEPENDS_remove_msm8909 = "display-hal mm-video-noship av-frameworks adreno200"
 DEPENDS_remove_apq8017 = "display-hal mm-video-noship"
+DEPENDS_remove_qcs40x = "display-hal mm-video-noship av-frameworks adreno200"
 
 RDEPENDS_${PN} = "system-media glib-2.0 libcutils"
 
@@ -34,17 +37,26 @@ EXTRA_OECONF_append =" --enable-target-uses-ion="yes""
 EXTRA_OECONF_append =" --enable-target-${SOC_FAMILY}="yes""
 EXTRA_OECONF_append =" --enable-target-uses-media-extensions="no""
 EXTRA_OECONF_append_msm8909 =" --enable-targets-that-use-flag-msm8226="yes""
+EXTRA_OECONF_append_qcs40x  =" --enable-targets-that-use-flag-msm8226="yes""
 EXTRA_OECONF_append_msm8916 =" --enable-targets-that-use-flag-msm8226="yes""
 EXTRA_OECONF_append_msm8953 =" --enable-build-mm-video="yes""
+#EXTRA_OECONF_append_qcs40x  =" --enable-build-mm-video="yes""
+EXTRA_OECONF_append_qcs40x =" --enable-target-qcs40x="yes""
 EXTRA_OECONF_append_apq8017 =" --enable-build-mm-video="yes""
 EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-pq="yes""
+#EXTRA_OECONF_append_qcs40x =" --enable-targets-that-support-pq="yes""
 EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-vqzip="yes""
+#EXTRA_OECONF_append_qcs40x =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-adsp-pq="yes""
+#EXTRA_OECONF_append_qcs40x =" --enable-targets-that-support-adsp-pq="yes""
 EXTRA_OECONF_append_msm8996 =" --enable-build-mm-video="yes""
 EXTRA_OECONF_append_msm8996 =" --enable-is-ubwc-supported="yes""
+#EXTRA_OECONF_append_qcs40x =" --enable-is-ubwc-supported="yes""
 EXTRA_OECONF_append_msm8996 =" --enable-targets-that-support-pq="yes""
 EXTRA_OECONF_append_msm8996 =" --enable-master-side-cp-target-list="yes""
+#EXTRA_OECONF_append_qcs40x =" --enable-master-side-cp-target-list="yes""
 EXTRA_OECONF_append_msm8996 =" --enable-targets-that-support-vqzip="yes""
+#EXTRA_OECONF_append_qcs40x =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msm8998 =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msmcobalt =" --enable-is-ubwc-supported="yes""
 
@@ -69,7 +81,6 @@ EXTRA_OECONF_append =" --with-display-headers=${STAGING_INCDIR}/qcom/display"
 FILES_${PN}-dbg  = "${libdir}/.debug/*"
 FILES_${PN}      = "${libdir}/*.so ${libdir}/*.so.* ${libdir}/*.so.*.*.* ${sysconfdir}/* ${bindir}/* ${libdir}/pkgconfig/*"
 FILES_${PN}-dev  = "${libdir}/*.la ${includedir}"
-
 do_install_append() {
     oe_runmake DESTDIR="${D}/" LIBVER="${LV}" install
     mkdir -p ${STAGING_INCDIR}/mm-core
