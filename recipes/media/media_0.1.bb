@@ -54,6 +54,8 @@ EXTRA_OECONF_append_msm8996 =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msm8998 =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msmcobalt =" --enable-is-ubwc-supported="yes""
 EXTRA_OECONF_append =" --enable-targets-use-libgbm="yes""
+EXTRA_OECONF_append_sdmsteppe =" --enable-build-mm-video="yes""
+EXTRA_OECONF_append_sdmsteppe =" --enable-target-sdmsteppe="yes""
 
 # configure headers
 EXTRA_OECONF_append =" --with-glib"
@@ -73,6 +75,7 @@ EXTRA_OECONF_append =" --with-libvqzipstats-headers=${STAGING_INCDIR}/libvqzip/"
 EXTRA_OECONF_append =" --with-sanitized-headers=${STAGING_KERNEL_BUILDDIR}/usr/include"
 EXTRA_OECONF_append =" --with-display-headers=${STAGING_INCDIR}/qcom/display"
 EXTRA_OECONF_append =" --with-media-headers=${STAGING_INCDIR}/media-headers"
+EXTRA_OECONF_append_sdmsteppe =" --with-ion-headers=${STAGING_INCDIR}/ion_headers"
 
 FILES_${PN}-dbg  = "${libdir}/.debug/*"
 FILES_${PN}      = "${libdir}/*.so ${libdir}/*.so.* ${libdir}/*.so.*.*.* ${sysconfdir}/* ${bindir}/* ${libdir}/pkgconfig/*"
