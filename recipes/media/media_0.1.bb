@@ -21,6 +21,8 @@ DEPENDS += "media-headers"
 DEPENDS += "libutils"
 DEPENDS += "binder"
 DEPENDS += "system-core"
+DEPENDS += "virtual/kernel"
+DEPENDS += "libion"
 
 # 8017 need display-hal-linux to compile
 DEPENDS_append_apq8017 += "display-hal-linux"
