@@ -100,4 +100,3 @@ pkg_postinst_${PN}_apq8053 () {
 
 INSANE_SKIP_${PN} += "dev-so"
 EXCLUDE_FROM_SHLIBS = "1"
-do_configure[depends] += "virtual/kernel:do_shared_workdir"
