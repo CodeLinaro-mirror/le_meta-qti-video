@@ -58,6 +58,7 @@ EXTRA_OECONF_append_msmcobalt =" --enable-is-ubwc-supported="yes""
 EXTRA_OECONF_append =" --enable-targets-use-libgbm="yes""
 EXTRA_OECONF_append_sdmsteppe =" --enable-build-mm-video="yes""
 EXTRA_OECONF_append_sdmsteppe =" --enable-target-sdmsteppe="yes""
+EXTRA_OECONF_append_sdmsteppe =" --enable-vdec-build="no""
 
 # configure headers
 EXTRA_OECONF_append =" --with-glib"
