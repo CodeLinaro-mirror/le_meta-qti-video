@@ -33,6 +33,8 @@ DEPENDS_remove_apq8017 = "display-hal mm-video-noship"
 
 RDEPENDS_${PN} += "system-media glib-2.0 libcutils libutils system-core binder"
 
+CXXFLAGS += "-Wno-format-truncation"
+
 # configure features
 EXTRA_OECONF_append =" --enable-use-glib="yes""
 EXTRA_OECONF_append =" --enable-target-uses-ion="yes""
