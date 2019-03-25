@@ -28,8 +28,9 @@ DEPENDS_append_apq8017 += "display-hal-linux"
 # 8909 don't need dispaly-ha to compile.
 DEPENDS_remove_msm8909 = "display-hal mm-video-noship av-frameworks adreno200"
 DEPENDS_remove_apq8017 = "display-hal mm-video-noship"
+DEPENDS_remove_sdm845 = "display-hal-linux"
 
-RDEPENDS_${PN} += "system-media glib-2.0 libcutils libutils system-core binder"
+RDEPENDS_${PN} += "system-media glib-2.0 libcutils libutils system-core binder gbm"
 
 # configure features
 EXTRA_OECONF_append =" --enable-use-glib="yes""
@@ -44,6 +45,8 @@ EXTRA_OECONF_append_apq8017 =" --enable-build-mm-video="yes""
 EXTRA_OECONF_append_qcs605 =" --enable-build-mm-video="yes""
 EXTRA_OECONF_append_qcs605 =" --enable-target-qcs605="yes""
 EXTRA_OECONF_append_qcs605 =" --enable-is-ubwc-supported="yes""
+EXTRA_OECONF_append_sdm845 =" --enable-build-mm-video="yes""
+EXTRA_OECONF_append_sdm845 =" --enable-is-ubwc-supported="yes""
 EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-pq="yes""
 EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msm8953 =" --enable-targets-that-support-adsp-pq="yes""
