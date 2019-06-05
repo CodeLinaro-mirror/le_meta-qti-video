@@ -28,7 +28,6 @@ DEPENDS_append_apq8017 += "display-hal-linux"
 # 8909 don't need dispaly-ha to compile.
 DEPENDS_remove_msm8909 = "display-hal mm-video-noship av-frameworks adreno200"
 DEPENDS_remove_apq8017 = "display-hal mm-video-noship"
-DEPENDS_remove_sdm845 = "display-hal-linux"
 
 RDEPENDS_${PN} += "system-media glib-2.0 libcutils libutils system-core binder gbm"
 
