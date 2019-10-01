@@ -17,10 +17,10 @@ DEPENDS += "glib-2.0"
 DEPENDS += "mm-video-noship"
 DEPENDS += "libcutils"
 DEPENDS += "binder"
-DEPENDS += "system-core"
+#DEPENDS += "system-core"
 DEPENDS += "virtual/kernel"
 DEPENDS += "libion"
-DEPENDS += "media-headers"
+DEPENDS += "media-headers libbase"
 
 # 8017 need display-hal-linux to compile
 DEPENDS_append_apq8017 += "display-hal-linux"
