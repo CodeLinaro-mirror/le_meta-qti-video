@@ -12,30 +12,34 @@ SRC_URI  += "file://msm8953-version.sh"
 S = "${WORKDIR}/hardware/qcom/media"
 
 DEPENDS = "adreno200"
-DEPENDS += "display-hal"
-DEPENDS += "system-media"
-DEPENDS += "av-frameworks"
+DEPENDS += "display-hal-linux"
 DEPENDS += "glib-2.0"
-#DEPENDS +="mm-video-prop-ship"
 DEPENDS += "mm-video-noship"
 DEPENDS += "libcutils"
+DEPENDS += "binder"
+#DEPENDS += "system-core"
+DEPENDS += "virtual/kernel"
+DEPENDS += "libion"
+DEPENDS += "media-headers libbase"
 
 # 8017 need display-hal-linux to compile
 DEPENDS_append_apq8017 += "display-hal-linux"
 DEPENDS_append_qcs40x  += "display-hal-linux"
 
 # 8909 don't need dispaly-ha to compile.
-DEPENDS_remove_msm8909 = "display-hal mm-video-noship av-frameworks adreno200"
 DEPENDS_remove_apq8017 = "display-hal mm-video-noship"
 DEPENDS_remove_qcs40x = "display-hal mm-video-noship av-frameworks adreno200"
 
-RDEPENDS_${PN} = "system-media glib-2.0 libcutils"
+RDEPENDS_${PN} = "libbase glib-2.0 libcutils binder "
+
+MAJOR_KV = "${@d.getVar('PREFERRED_VERSION_linux-msm', True)}"
 
 # configure features
 EXTRA_OECONF_append =" --enable-use-glib="yes""
 EXTRA_OECONF_append =" --enable-target-uses-ion="yes""
 EXTRA_OECONF_append =" --enable-target-${SOC_FAMILY}="yes""
 EXTRA_OECONF_append =" --enable-target-uses-media-extensions="no""
+EXTRA_OECONF_append =" --enable-target-kernel-version=${MAJOR_KV}"
 EXTRA_OECONF_append_msm8909 =" --enable-targets-that-use-flag-msm8226="yes""
 EXTRA_OECONF_append_qcs40x  =" --enable-targets-that-use-flag-msm8226="yes""
 EXTRA_OECONF_append_msm8916 =" --enable-targets-that-use-flag-msm8226="yes""
@@ -59,13 +63,16 @@ EXTRA_OECONF_append_msm8996 =" --enable-targets-that-support-vqzip="yes""
 #EXTRA_OECONF_append_qcs40x =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msm8998 =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msmcobalt =" --enable-is-ubwc-supported="yes""
+EXTRA_OECONF_append_msm8909 =" --enable-targets-use-libgbm="yes""
+EXTRA_OECONF_append_msm8909 =" --enable-build-mm-video="yes""
+EXTRA_OECONF_append_msm8909 =" --enable-vdec-build="no""
 
 # configure headers
 EXTRA_OECONF_append =" --with-glib"
 EXTRA_OECONF_append =" --with-ui-headers=${STAGING_INCDIR}/ui/"
 EXTRA_OECONF_append =" --with-android-headers=${STAGING_INCDIR}/"
 #EXTRA_OECONF_append =" --with-utils-headers=${STAGING_INCDIR}/utils/"
-#EXTRA_OECONF_append =" --with-cutils-headers=${STAGING_INCDIR}/cutils/"
+EXTRA_OECONF_append =" --with-cutils-headers=${STAGING_INCDIR}/cutils/"
 EXTRA_OECONF_append =" --with-glib-headers=${STAGING_INCDIR}/glib-2.0/"
 EXTRA_OECONF_append =" --with-binder-headers=${STAGING_INCDIR}/binder/"
 EXTRA_OECONF_append =" --with-adreno-headers=${STAGING_INCDIR}/adreno/"
