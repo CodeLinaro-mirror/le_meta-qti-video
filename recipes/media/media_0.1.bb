@@ -18,7 +18,7 @@ DEPENDS += "virtual/kernel"
 DEPENDS += "libion"
 DEPENDS += "media-headers libbase"
 
-PACKAGECONFIG ?= "glib ${@bb.utils.contains('MACHINE_FEATURES', 'perceptual-quantization', 'pq', '', d)} ${@bb.utils.contains('MACHINE_FEATURES', 'vqzip', 'vqzip', '', d)} ${@bb.utils.contains('DISTRO_FEATURES', 'video-encoder', 'mm-venc', '', d)} ${@bb.utils.contains('DISTRO_FEATURES', 'video-decoder', 'mm-vdec', '', d)} ${@bb.utils.contains('MACHINE_FEATURES', 'ubwc', 'ubwc', '', d)} gbm ion ${@bb.utils.contains('MACHINE_FEATURES', 'hypervisor', 'hypervisor', '', d)}"
+PACKAGECONFIG ?= "glib ${@bb.utils.contains('MACHINE_FEATURES', 'perceptual-quantization', 'pq', '', d)} ${@bb.utils.contains('MACHINE_FEATURES', 'vqzip', 'vqzip', '', d)} ${@bb.utils.contains('DISTRO_FEATURES', 'qti-video-encoder', 'mm-venc', '', d)} ${@bb.utils.contains('DISTRO_FEATURES', 'qti-video-decoder', 'mm-vdec', '', d)} ${@bb.utils.contains('MACHINE_FEATURES', 'ubwc', 'ubwc', '', d)} gbm ion ${@bb.utils.contains('MACHINE_FEATURES', 'hypervisor', 'hypervisor', '', d)}"
 
 PACKAGECONFIG[mm-venc] = "--enable-venc, --disable-venc"
 PACKAGECONFIG[mm-vdec] = "--enable-vdec, --disable-vdec"
