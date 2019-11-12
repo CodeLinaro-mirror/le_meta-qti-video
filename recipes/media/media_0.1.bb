@@ -1,4 +1,4 @@
-inherit autotools pkgconfig sdllvm
+inherit autotools pkgconfig
 
 DESCRIPTION = "media"
 
