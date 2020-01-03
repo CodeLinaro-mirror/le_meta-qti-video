@@ -37,6 +37,8 @@ RDEPENDS_${PN} = "libbase libcutils binder "
 
 MAJOR_KV = "${@d.getVar('PREFERRED_VERSION_linux-msm', True)}"
 
+do_configure[depends] += "virtual/kernel:do_shared_workdir"
+
 # configure features
 EXTRA_OECONF +=' --enable-target-${SOC_FAMILY}="yes" \
                  --enable-target-kernel-version=${MAJOR_KV} \
