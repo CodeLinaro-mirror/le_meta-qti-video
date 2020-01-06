@@ -11,18 +11,19 @@ SRC_URI  += "file://msm8953-version.sh"
 
 S = "${WORKDIR}/hardware/qcom/media"
 
-DEPENDS += "display-hal-linux"
+DEPENDS += "adreno"
 DEPENDS += "libcutils"
 DEPENDS += "binder"
 DEPENDS += "virtual/kernel"
 DEPENDS += "libion"
 DEPENDS += "media-headers libbase"
+DEPENDS += "expat"
 
 PACKAGECONFIG ?= "glib ${@bb.utils.contains('MACHINE_FEATURES', 'perceptual-quantization', 'pq', '', d)} ${@bb.utils.contains('MACHINE_FEATURES', 'vqzip', 'vqzip', '', d)} ${@bb.utils.contains('DISTRO_FEATURES', 'qti-video-encoder', 'mm-venc', '', d)} ${@bb.utils.contains('DISTRO_FEATURES', 'qti-video-decoder', 'mm-vdec', '', d)} ${@bb.utils.contains('MACHINE_FEATURES', 'ubwc', 'ubwc', '', d)} gbm ion ${@bb.utils.contains('MACHINE_FEATURES', 'hypervisor', 'hypervisor', '', d)}"
 
 PACKAGECONFIG[mm-venc] = "--enable-venc, --disable-venc"
 PACKAGECONFIG[mm-vdec] = "--enable-vdec, --disable-vdec"
-PACKAGECONFIG[glib]    = "--enable-use-glib, --disable-use-glib, glib-2.0, glib-2.0"
+PACKAGECONFIG[glib]    = "--enable-use-glib, --disable-use-glib"
 PACKAGECONFIG[media-extensions] = "--enable-target-uses-media-extensions, --disable-target-uses-media-extensions"
 PACKAGECONFIG[pq]      = "--enable-targets-that-support-pq,  --disable-targets-that-support-pq"
 PACKAGECONFIG[vqzip]   = "--enable-targets-that-support-vqzip, --disable-targets-that-support-vqzip"
@@ -33,7 +34,7 @@ PACKAGECONFIG[ion]     = "--enable-target-uses-ion, --disable-target-uses-ion"
 PACKAGECONFIG[hypervisor] = "--enable-target-hypervisor, --disable-target-hypervisor"
 PACKAGECONFIG[master-side-cp] = "--enable-master-side-cp-target-list, --disable-master-side-cp-target-list"
 
-RDEPENDS_${PN} = "libbase libcutils binder "
+RDEPENDS_${PN} = "libbase libcutils binder libion expat"
 
 MAJOR_KV = "${@d.getVar('PREFERRED_VERSION_linux-msm', True)}"
 
@@ -57,6 +58,7 @@ EXTRA_OECONF +=' --enable-target-${SOC_FAMILY}="yes" \
                  --with-sanitized-headers=${STAGING_KERNEL_BUILDDIR}/usr/include \
                  --with-display-headers=${STAGING_INCDIR}/qcom/display \
                  --with-android-headers=${STAGING_INCDIR}/ \
+                 --with-ion-headers=${STAGING_INCDIR}/ion_headers \
 '
 
 FILES_${PN}-dbg  = "${libdir}/.debug/*"
@@ -64,10 +66,10 @@ FILES_${PN}      = "${libdir}/*.so ${libdir}/*.so.* ${libdir}/*.so.*.*.* ${sysco
 FILES_${PN}-dev  = "${libdir}/*.la ${includedir}"
 do_install_append() {
     oe_runmake DESTDIR="${D}/" LIBVER="${LV}" install
-    mkdir -p ${STAGING_INCDIR}/mm-core
-    mkdir -p ${STAGING_INCDIR}/libstagefrighthw
-    install -m 0644 ${S}/mm-core/inc/*.h ${STAGING_INCDIR}/mm-core
-    install -m 0644 ${S}/libstagefrighthw/*.h ${STAGING_INCDIR}/libstagefrighthw
+    mkdir -p ${D}${includedir}/mm-core
+    mkdir -p ${D}${includedir}/libstagefrighthw
+    install -m 0644 ${S}/mm-core/inc/*.h ${D}${includedir}/mm-core
+    install -m 0644 ${S}/libstagefrighthw/*.h ${D}${includedir}/libstagefrighthw
 }
 
 do_install_append_apq8053() {
