@@ -23,11 +23,13 @@ DEPENDS += "libcutils"
 # 8017 need display-hal-linux to compile
 DEPENDS_append_apq8017 += "display-hal-linux"
 DEPENDS_append_qcs40x  += "display-hal-linux"
+DEPENDS_append_sm8250  += "display-hal-linux"
 
 # 8909 don't need dispaly-ha to compile.
 DEPENDS_remove_msm8909 = "display-hal mm-video-noship av-frameworks adreno200"
 DEPENDS_remove_apq8017 = "display-hal mm-video-noship"
 DEPENDS_remove_qcs40x = "display-hal mm-video-noship av-frameworks adreno200"
+DEPENDS_remove_sm8250 = "display-hal mm-video-noship av-frameworks adreno200"
 
 RDEPENDS_${PN} = "system-media glib-2.0 libcutils"
 
@@ -59,6 +61,8 @@ EXTRA_OECONF_append_msm8996 =" --enable-targets-that-support-vqzip="yes""
 #EXTRA_OECONF_append_qcs40x =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msm8998 =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msmcobalt =" --enable-is-ubwc-supported="yes""
+EXTRA_OECONF_append_sm8250 =" --enable-target-sm8250="yes""
+EXTRA_OECONF_append_sm8250 =" --enable-build-mm-video="yes""
 
 # configure headers
 EXTRA_OECONF_append =" --with-glib"
@@ -85,8 +89,10 @@ do_install_append() {
     oe_runmake DESTDIR="${D}/" LIBVER="${LV}" install
     mkdir -p ${STAGING_INCDIR}/mm-core
     mkdir -p ${STAGING_INCDIR}/libstagefrighthw
+    mkdir -p ${STAGING_INCDIR}/libc2dcolorconvert
     install -m 0644 ${S}/mm-core/inc/*.h ${STAGING_INCDIR}/mm-core
     install -m 0644 ${S}/libstagefrighthw/*.h ${STAGING_INCDIR}/libstagefrighthw
+    install -m 0644 ${S}/libc2dcolorconvert/*.h ${STAGING_INCDIR}/libc2dcolorconvert
 }
 
 do_install_append_apq8053() {
