@@ -18,6 +18,7 @@ DEPENDS += "virtual/kernel"
 DEPENDS += "libion"
 DEPENDS += "media-headers libbase"
 DEPENDS += "expat"
+DEPENDS += "fastcv-noship"
 
 PACKAGECONFIG ?= "glib ${@bb.utils.contains('MACHINE_FEATURES', 'perceptual-quantization', 'pq', '', d)} ${@bb.utils.contains('MACHINE_FEATURES', 'vqzip', 'vqzip', '', d)} ${@bb.utils.contains('DISTRO_FEATURES', 'qti-video-encoder', 'mm-venc', '', d)} ${@bb.utils.contains('DISTRO_FEATURES', 'qti-video-decoder', 'mm-vdec', '', d)} ${@bb.utils.contains('MACHINE_FEATURES', 'ubwc', 'ubwc', '', d)} gbm ion ${@bb.utils.contains('MACHINE_FEATURES', 'hypervisor', 'hypervisor', '', d)}"
 
@@ -34,7 +35,7 @@ PACKAGECONFIG[ion]     = "--enable-target-uses-ion, --disable-target-uses-ion"
 PACKAGECONFIG[hypervisor] = "--enable-target-hypervisor, --disable-target-hypervisor"
 PACKAGECONFIG[master-side-cp] = "--enable-master-side-cp-target-list, --disable-master-side-cp-target-list"
 
-RDEPENDS_${PN} = "libbase libcutils binder libion expat"
+RDEPENDS_${PN} = "libbase libcutils binder libion expat fastcv-noship"
 
 MAJOR_KV = "${@d.getVar('PREFERRED_VERSION_linux-msm', True)}"
 
@@ -59,6 +60,7 @@ EXTRA_OECONF +=' --enable-target-${SOC_FAMILY}="yes" \
                  --with-display-headers=${STAGING_INCDIR}/qcom/display \
                  --with-android-headers=${STAGING_INCDIR}/ \
                  --with-ion-headers=${STAGING_INCDIR}/ion_headers \
+                 --with-fastcv-headers=${STAGING_INCDIR}/fastcv \
 '
 
 FILES_${PN}-dbg  = "${libdir}/.debug/*"
