@@ -63,6 +63,7 @@ EXTRA_OECONF_append_msm8998 =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msmcobalt =" --enable-is-ubwc-supported="yes""
 EXTRA_OECONF_append_sm8250 =" --enable-target-sm8250="yes""
 EXTRA_OECONF_append_sm8250 =" --enable-build-mm-video="yes""
+EXTRA_OECONF_append_sm8250 =" --enable-is-ubwc-supported="yes""
 
 # configure headers
 EXTRA_OECONF_append =" --with-glib"
