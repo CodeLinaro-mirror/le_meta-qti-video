@@ -86,4 +86,5 @@ pkg_postinst_${PN}_apq8053 () {
 }
 
 INSANE_SKIP_${PN} += "dev-so"
+INSANE_SKIP_${PN} += "file-rdeps"
 EXCLUDE_FROM_SHLIBS = "1"
