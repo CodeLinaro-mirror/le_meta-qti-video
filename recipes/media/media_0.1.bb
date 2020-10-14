@@ -64,14 +64,16 @@ EXTRA_OECONF +=' --enable-target-${SOC_FAMILY}="yes" \
 '
 
 FILES_${PN}-dbg  = "${libdir}/.debug/*"
-FILES_${PN}      = "${libdir}/*.so ${libdir}/*.so.* ${libdir}/*.so.*.*.* ${sysconfdir}/* ${bindir}/* ${libdir}/pkgconfig/*"
-FILES_${PN}-dev  = "${libdir}/*.la ${includedir}"
+FILES_${PN}      = "${libdir}/*.so ${libdir}/*.so.* ${libdir}/*.so.*.*.* ${sysconfdir}/* ${bindir}/* ${libdir}/pkgconfig/* ${includedir}"
+FILES_${PN}-dev  = "${libdir}/*.la"
 do_install_append() {
     oe_runmake DESTDIR="${D}/" LIBVER="${LV}" install
     mkdir -p ${D}${includedir}/mm-core
     mkdir -p ${D}${includedir}/libstagefrighthw
+    mkdir -p ${D}${includedir}/libc2dcolorconvert
     install -m 0644 ${S}/mm-core/inc/*.h ${D}${includedir}/mm-core
     install -m 0644 ${S}/libstagefrighthw/*.h ${D}${includedir}/libstagefrighthw
+    install -m 0644 ${S}/libc2dcolorconvert/C2DColorConverter.h ${D}${includedir}/libc2dcolorconvert
 }
 
 do_install_append_apq8053() {
