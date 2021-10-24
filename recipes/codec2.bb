@@ -23,11 +23,6 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 SOLIBS = ".so"
 FILES_SOLIBSDEV = ""
 
-CXXFLAGS += "-I${STAGING_INCDIR} \
-             -I${STAGING_KERNEL_BUILDDIR}/usr/include/ \
-             -I${STAGING_INCDIR}/ion_headers \
-             -I${STAGING_INCDIR}/drm \
-             -I${STAGING_INCDIR}/c++/ \
-             -I${STAGING_INCDIR}/c++/${TARGET_SYS} "
+CXXFLAGS += "-I${STAGING_KERNEL_BUILDDIR}/usr/include/ "
 
 TOOLCHAIN = "sdllvm"
