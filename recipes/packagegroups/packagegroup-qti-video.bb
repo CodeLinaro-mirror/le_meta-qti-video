@@ -15,6 +15,8 @@ PACKAGES = ' \
 
 RDEPENDS_packagegroup-qti-video += " \
     ${@bb.utils.contains('COMBINED_FEATURES', 'qti-video', 'packagegroup-qti-media', '', d)} \
+    ffmpeg \
+    ffmpeg-dev \
 "
 
 RDEPENDS_packagegroup-qti-media = " \
