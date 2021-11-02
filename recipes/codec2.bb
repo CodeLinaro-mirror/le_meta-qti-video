@@ -9,8 +9,7 @@ DEPENDS += "llvm-arm-toolchain-native \
         libion \
         gbm \
         libutils \
-        linux-msm-headers \
-        system-core-headers"
+        linux-msm-headers "
 
 SRCREV = "${AUTOREV}"
 FILESPATH =+ "${WORKSPACE}:"
