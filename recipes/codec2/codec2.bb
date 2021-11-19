@@ -17,7 +17,7 @@ SRC_URI = "file://vendor/qcom/opensource/le-codec2-port/codec2/"
 
 S = "${WORKDIR}/vendor/qcom/opensource/le-codec2-port/codec2"
 
-PACKAGE_ARCH = "${MACHINE_ARCH}"
+PACKAGE_ARCH = "${TUNE_ARCH}"
 
 SOLIBS = ".so"
 FILES_SOLIBSDEV = ""
