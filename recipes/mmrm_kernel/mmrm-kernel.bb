@@ -22,11 +22,11 @@ PARALLEL_MAKE = "-j1"
 
 do_compile() {
     cd ${WORKSPACE}/kernel-${PREFERRED_VERSION_linux-msm}/kernel_platform  && \
-    BUILD_CONFIG=msm-kernel/build.config.${BASEMACHINE} \
+    BUILD_CONFIG=msm-kernel/${KERNEL_CONFIG} \
     EXT_MODULES=../../vendor/qcom/opensource/mmrm-driver/ \
     ROOTDIR=${WORKSPACE}/ \
     MODULE_OUT=${WORKDIR}/vendor/qcom/opensource/mmrm-driver \
-    OUT_DIR=${WORKSPACE}/kernel-${PREFERRED_VERSION_linux-msm}/out/${BASEMACHINE}/ \
+    OUT_DIR=${KERNEL_PREBUILT_PATH} \
     KERNEL_UAPI_HEADERS_DIR=${STAGING_KERNEL_BUILDDIR} \
     ./build/build_module.sh
 }
