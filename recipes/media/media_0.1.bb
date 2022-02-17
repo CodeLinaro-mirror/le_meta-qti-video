@@ -13,14 +13,12 @@ S = "${WORKDIR}/hardware/qcom/media"
 
 DEPENDS = "adreno200"
 DEPENDS += "display-hal-linux"
-DEPENDS += "system-media"
-DEPENDS += "av-frameworks"
 DEPENDS += "glib-2.0"
 DEPENDS += "libcutils"
-DEPENDS += "media-headers"
+DEPENDS += "media-headers libbase"
 DEPENDS += "libutils"
 DEPENDS += "binder"
-DEPENDS += "system-core"
+DEPENDS += "libion"
 
 # 8017 need display-hal-linux to compile
 DEPENDS_append_apq8017 += "display-hal-linux"
@@ -29,7 +27,7 @@ DEPENDS_append_apq8017 += "display-hal-linux"
 DEPENDS_remove_msm8909 = "display-hal mm-video-noship av-frameworks adreno200"
 DEPENDS_remove_apq8017 = "display-hal mm-video-noship"
 
-RDEPENDS_${PN} += "system-media glib-2.0 libcutils libutils system-core binder"
+RDEPENDS_${PN} += "libbase glib-2.0 libcutils libion libutils binder"
 
 # configure features
 EXTRA_OECONF_append =" --enable-use-glib="yes""
@@ -54,6 +52,8 @@ EXTRA_OECONF_append_msm8996 =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msm8998 =" --enable-targets-that-support-vqzip="yes""
 EXTRA_OECONF_append_msmcobalt =" --enable-is-ubwc-supported="yes""
 EXTRA_OECONF_append =" --enable-targets-use-libgbm="yes""
+EXTRA_OECONF_append_qcs610-odk-64 =" --enable-build-mm-video="yes""
+EXTRA_OECONF_append_qcs610-odk-64 =" --enable-is-ubwc-supported="yes""
 
 # configure headers
 EXTRA_OECONF_append =" --with-glib"
@@ -73,9 +73,11 @@ EXTRA_OECONF_append =" --with-libvqzipstats-headers=${STAGING_INCDIR}/libvqzip/"
 EXTRA_OECONF_append =" --with-sanitized-headers=${STAGING_KERNEL_BUILDDIR}/usr/include"
 EXTRA_OECONF_append =" --with-display-headers=${STAGING_INCDIR}/qcom/display"
 EXTRA_OECONF_append =" --with-media-headers=${STAGING_INCDIR}/media-headers"
+EXTRA_OECONF_append_qcs610-odk-64 ="  --with-vidc-headers=${STAGING_KERNEL_BUILDDIR}/usr/include/vidc/"
+EXTRA_OECONF_append_qcs610-odk-64 =" --with-ion-headers=${STAGING_INCDIR}/ion_headers"
 
 FILES_${PN}-dbg  = "${libdir}/.debug/*"
-FILES_${PN}      = "${libdir}/*.so ${libdir}/*.so.* ${libdir}/*.so.*.*.* ${sysconfdir}/* ${bindir}/* ${libdir}/pkgconfig/*"
+FILES_${PN}      = "${libdir}/*.so ${libdir}/*.so.* ${libdir}/*.so.*.*.* ${sysconfdir}/* ${bindir}/* ${libdir}/pkgconfig/* ${includedir}"
 FILES_${PN}-dev  = "${libdir}/*.la ${includedir}"
 
 do_install_append() {
@@ -83,6 +85,7 @@ do_install_append() {
     mkdir -p ${D}${includedir}/mm-core
     mkdir -p ${D}${includedir}/libstagefrighthw
     install -m 0644 ${S}/mm-core/inc/*.h ${D}${includedir}/mm-core
+    install -m 0644 ${S}/mm-core/inc/*.h ${D}${includedir}/
     install -m 0644 ${S}/libstagefrighthw/*.h ${D}${includedir}/libstagefrighthw
 }
 
@@ -98,4 +101,5 @@ pkg_postinst_${PN}_apq8053 () {
 }
 
 INSANE_SKIP_${PN} += "dev-so"
+INSANE_SKIP_${PN} += "file-rdeps"
 EXCLUDE_FROM_SHLIBS = "1"
