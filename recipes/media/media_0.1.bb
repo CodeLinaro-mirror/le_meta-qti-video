@@ -31,6 +31,8 @@ RDEPENDS_${PN} += "libbase glib-2.0 libcutils libion libutils binder"
 
 # configure features
 EXTRA_OECONF_append =" --enable-use-glib="yes""
+EXTRA_OECONF_append =" --enable-vdec="yes""
+EXTRA_OECONF_append =" --enable-venc="yes""
 EXTRA_OECONF_append =" --enable-target-uses-ion="yes""
 EXTRA_OECONF_append =" --enable-target-${SOC_FAMILY}="yes""
 EXTRA_OECONF_append =" --enable-target-kernel-version=${PREFERRED_VERSION_linux-msm}"
