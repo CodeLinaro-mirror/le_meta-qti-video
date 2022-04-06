@@ -62,6 +62,8 @@ EXTRA_OECONF +=' --enable-target-${SOC_FAMILY}="yes" \
                  --with-ion-headers=${STAGING_INCDIR}/ion_headers \
                  --with-fastcv-headers=${STAGING_INCDIR}/fastcv \
 '
+EXTRA_OECONF_append_qrb5165 =" --with-vidc-headers=${STAGING_KERNEL_BUILDDIR}/usr/include/vidc/"
+EXTRA_OECONF_append_qrb5165 =" --with-ion-headers=${STAGING_INCDIR}/ion_headers"
 
 FILES_${PN}-dbg  = "${libdir}/.debug/*"
 FILES_${PN}      = "${libdir}/*.so ${libdir}/*.so.* ${libdir}/*.so.*.*.* ${sysconfdir}/* ${bindir}/* ${libdir}/pkgconfig/*"
