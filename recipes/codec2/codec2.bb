@@ -6,6 +6,7 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/${LICENSE};md5
 
 DEPENDS += "llvm-arm-toolchain-native \
         libcutils \
+        liblog \
         libion \
         gbm \
         libutils \
