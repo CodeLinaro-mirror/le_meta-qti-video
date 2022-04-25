@@ -1,4 +1,4 @@
-inherit linux-kernel-base
+inherit linux-kernel-base deploy
 
 DESCRIPTION = "QTI Video driver"
 LICENSE = "GPL-2.0+"
@@ -35,5 +35,15 @@ do_install() {
     install -m 0755 ${WORKDIR}/vendor/qcom/opensource/mmrm-driver/driver/msm-mmrm.ko -D ${D}${libdir}/modules/mmrm-driver/msm-mmrm.ko
     install -m 0755 ${WORKDIR}/vendor/qcom/opensource/mmrm-driver/Module.symvers -D ${D}${libdir}/modules/mmrm-driver/Module.symvers
 }
+
+do_deploy() {
+# Deploy unstripped kernel modules into ${DEPLOYDIR}/kernel_modules for debugging purposes
+    install -d ${DEPLOYDIR}/kernel_modules
+    for kmod in $(find ${D} -name "*.ko") ; do
+        install -m 0644 $kmod ${DEPLOYDIR}/kernel_modules
+    done
+}
+
+addtask deploy after do_install before do_package
 
 FILES_${PN} += "${libdir}/modules/*"
