@@ -11,11 +11,13 @@ DEPENDS = "bc-native rsync-native"
 do_configure[depends] += "virtual/kernel:do_shared_workdir"
 
 FILESPATH =+ "${WORKSPACE}:"
-SRC_URI = "file://vendor/qcom/opensource/mmrm-driver/"
+SRC_URI = "file://vendor/qcom/opensource/mmrm-driver/ \
+file://${BASEMACHINE}/mmrm_load.conf"
 
 S = "${WORKDIR}/vendor/qcom/opensource/mmrm-driver/"
 
 EXTRA_OEMAKE += "TARGET_SUPPORT=${BASEMACHINE}"
+KERNEL_VERSION = "${@oe.utils.read_file('${STAGING_KERNEL_BUILDDIR}/kernel-abiversion')}"
 
 # Disable parallel make
 PARALLEL_MAKE = "-j1"
@@ -32,8 +34,9 @@ do_compile() {
 }
 
 do_install() {
-    install -m 0755 ${WORKDIR}/vendor/qcom/opensource/mmrm-driver/driver/msm-mmrm.ko -D ${D}${libdir}/modules/mmrm-driver/msm-mmrm.ko
-    install -m 0755 ${WORKDIR}/vendor/qcom/opensource/mmrm-driver/Module.symvers -D ${D}${libdir}/modules/mmrm-driver/Module.symvers
+    install -m 0755 ${WORKDIR}/${BASEMACHINE}/mmrm_load.conf -D ${D}${sysconfdir}/modules-load.d/mmrm_load.conf
+    install -m 0755 ${WORKDIR}/vendor/qcom/opensource/mmrm-driver/driver/msm-mmrm.ko -D ${D}${base_libdir}/modules/${KERNEL_VERSION}/msm-mmrm.ko
+    install -m 0755 ${WORKDIR}/vendor/qcom/opensource/mmrm-driver/Module.symvers -D ${D}${base_libdir}/modules/${KERNEL_VERSION}/Module.symvers
 }
 
 do_deploy() {
@@ -46,4 +49,4 @@ do_deploy() {
 
 addtask deploy after do_install before do_package
 
-FILES_${PN} += "${libdir}/modules/*"
+FILES_${PN} += "${base_libdir}/modules/*"

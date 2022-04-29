@@ -11,10 +11,11 @@ DEPENDS = "bc-native rsync-native mmrm-kernel"
 do_configure[depends] += "virtual/kernel:do_shared_workdir"
 
 FILESPATH =+ "${WORKSPACE}:"
-SRC_URI = "file://vendor/qcom/opensource/video-driver/"
+SRC_URI = "file://vendor/qcom/opensource/video-driver/ \
+file://${BASEMACHINE}/video_load.conf"
 
 S = "${WORKDIR}/vendor/qcom/opensource/video-driver/"
-
+KERNEL_VERSION = "${@oe.utils.read_file('${STAGING_KERNEL_BUILDDIR}/kernel-abiversion')}"
 EXTRA_OEMAKE += "TARGET_SUPPORT=${BASEMACHINE}"
 
 # Disable parallel make
@@ -30,12 +31,13 @@ do_compile() {
     KERNEL_UAPI_HEADERS_DIR=${STAGING_KERNEL_BUILDDIR} \
     INSTALL_MODULE_HEADERS=1 \
     ./build/build_module.sh \
-    KBUILD_EXTRA_SYMBOLS=${STAGING_LIBDIR}/modules/mmrm-driver/Module.symvers
+    KBUILD_EXTRA_SYMBOLS=${STAGING_DIR_HOST}/lib/modules/${KERNEL_VERSION}/Module.symvers
 }
 
 do_install() {
     install -d ${D}/usr/lib/modules/
-    install -m 0755 ${WORKDIR}/vendor/qcom/opensource/video-driver/msm_video.ko -D ${D}${libdir}/modules/msm_video.ko
+    install -m 0755 ${WORKDIR}/${BASEMACHINE}/video_load.conf -D ${D}${sysconfdir}/modules-load.d/video_load.conf
+    install -m 0755 ${WORKDIR}/vendor/qcom/opensource/video-driver/msm_video.ko -D ${D}${base_libdir}/modules/${KERNEL_VERSION}/msm_video.ko
     install -m 0755 ${STAGING_KERNEL_BUILDDIR}/usr/include/vidc/media/v4l2_vidc_extensions.h -D ${D}/usr/include/vidc/media/v4l2_vidc_extensions.h
 }
 
@@ -49,5 +51,5 @@ do_deploy() {
 
 addtask deploy after do_install before do_package
 
-FILES_${PN} += "${libdir}/modules/*"
+FILES_${PN} += "${base_libdir}/modules/*"
 FILES_${PN}-dev += "/usr/include/*"
