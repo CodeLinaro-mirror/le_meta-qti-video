@@ -14,6 +14,9 @@ FILESPATH =+ "${WORKSPACE}:"
 SRC_URI = "file://vendor/qcom/opensource/video-driver/ \
 file://${BASEMACHINE}/video_load.conf"
 
+SRC_URI    +=  "file://kernel-5.10/kernel_platform"
+SRC_URI    +=  "file://kernel-5.10/out/${KERNEL_DEFCONFIG}"
+
 S = "${WORKDIR}/vendor/qcom/opensource/video-driver/"
 KERNEL_VERSION = "${@oe.utils.read_file('${STAGING_KERNEL_BUILDDIR}/kernel-abiversion')}"
 EXTRA_OEMAKE += "TARGET_SUPPORT=${BASEMACHINE}"
@@ -22,12 +25,12 @@ EXTRA_OEMAKE += "TARGET_SUPPORT=${BASEMACHINE}"
 PARALLEL_MAKE = "-j1"
 
 do_compile() {
-    cd ${WORKSPACE}/kernel-${PREFERRED_VERSION_linux-msm}/kernel_platform  && \
+    cd ${WORKDIR}/kernel-5.10/kernel_platform  && \
     BUILD_CONFIG=msm-kernel/${KERNEL_CONFIG} \
     EXT_MODULES=../../vendor/qcom/opensource/video-driver/ \
-    ROOTDIR=${WORKSPACE}/ \
+    ROOTDIR=${WORKDIR}/ \
     MODULE_OUT=${WORKDIR}/vendor/qcom/opensource/video-driver \
-    OUT_DIR=${KERNEL_PREBUILT_PATH} \
+    OUT_DIR=${WORKDIR}/kernel-5.10/out/${KERNEL_DEFCONFIG} \
     KERNEL_UAPI_HEADERS_DIR=${STAGING_KERNEL_BUILDDIR} \
     INSTALL_MODULE_HEADERS=1 \
     ./build/build_module.sh \
