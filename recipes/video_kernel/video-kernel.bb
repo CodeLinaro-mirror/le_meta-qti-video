@@ -10,6 +10,10 @@ DEPENDS = "bc-native rsync-native mmrm-kernel"
 
 do_configure[depends] += "virtual/kernel:do_shared_workdir"
 
+# TODO: Remove this local definition once available via machine.conf
+KERNEL_DEFCONFIG ?= "neo_le-defconfig"
+KERNEL_DEFCONFIG_qti-distro-debug ?= "neo_le-debug_defconfig"
+
 FILESPATH =+ "${WORKSPACE}:"
 SRC_URI = "file://vendor/qcom/opensource/video-driver/ \
 file://${BASEMACHINE}/video_load.conf"
