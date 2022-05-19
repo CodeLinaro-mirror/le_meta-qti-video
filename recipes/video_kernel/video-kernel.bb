@@ -22,7 +22,7 @@ SRC_URI    +=  "file://kernel-5.10/kernel_platform"
 SRC_URI    +=  "file://kernel-5.10/out/${KERNEL_DEFCONFIG}"
 
 S = "${WORKDIR}/vendor/qcom/opensource/video-driver/"
-KERNEL_VERSION = "${@oe.utils.read_file('${STAGING_KERNEL_BUILDDIR}/kernel-abiversion')}"
+KERNEL_VERSION = "${@get_kernelversion_file("${STAGING_KERNEL_BUILDDIR}")}"
 EXTRA_OEMAKE += "TARGET_SUPPORT=${BASEMACHINE}"
 
 # Disable parallel make

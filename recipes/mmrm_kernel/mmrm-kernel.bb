@@ -25,7 +25,7 @@ SRC_URI    +=  "file://kernel-5.10/out/${KERNEL_DEFCONFIG}"
 S = "${WORKDIR}/vendor/qcom/opensource/mmrm-driver/"
 
 EXTRA_OEMAKE += "TARGET_SUPPORT=${BASEMACHINE}"
-KERNEL_VERSION = "${@oe.utils.read_file('${STAGING_KERNEL_BUILDDIR}/kernel-abiversion')}"
+KERNEL_VERSION = "${@get_kernelversion_file("${STAGING_KERNEL_BUILDDIR}")}"
 
 # Disable parallel make
 PARALLEL_MAKE = "-j1"
@@ -57,4 +57,4 @@ do_deploy() {
 
 addtask deploy after do_install before do_package
 
-FILES_${PN} += "${base_libdir}/modules/*"
+FILES_${PN} += "${base_libdir}/modules/*/msm-mmrm.ko"
