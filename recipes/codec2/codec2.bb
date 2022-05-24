@@ -6,6 +6,7 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/${LICENSE};md5
 
 DEPENDS += "llvm-arm-toolchain-native \
         libcutils \
+        liblog \
         libion \
         gbm \
         libutils \
@@ -22,6 +23,6 @@ PACKAGE_ARCH = "${TUNE_ARCH}"
 SOLIBS = ".so"
 FILES_SOLIBSDEV = ""
 
-EXTRA_OECMAKE += " -DCMAKE_INCLUDE_PATH:PATH=${STAGING_KERNEL_BUILDDIR}/usr/include/"
+EXTRA_OECMAKE += " -DCMAKE_INCLUDE_PATH:PATH=${STAGING_INCDIR}/linux-msm/usr/include"
 
 TOOLCHAIN = "sdllvm"
