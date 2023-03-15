@@ -13,10 +13,10 @@ PACKAGES = ' \
     packagegroup-qti-media \
 '
 
-RDEPENDS_packagegroup-qti-video += " \
+RDEPENDS:packagegroup-qti-video += " \
     ${@bb.utils.contains('COMBINED_FEATURES', 'qti-video', 'packagegroup-qti-media', '', d)} \
 "
 
-RDEPENDS_packagegroup-qti-media = " \
+RDEPENDS:packagegroup-qti-media = " \
     media \
 "
