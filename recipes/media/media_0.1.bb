@@ -35,7 +35,7 @@ PACKAGECONFIG[ion]     = "--enable-target-uses-ion, --disable-target-uses-ion"
 PACKAGECONFIG[hypervisor] = "--enable-target-hypervisor, --disable-target-hypervisor"
 PACKAGECONFIG[master-side-cp] = "--enable-master-side-cp-target-list, --disable-master-side-cp-target-list"
 
-RDEPENDS_${PN} = "libbase libcutils binder libion expat fastcv-noship"
+RDEPENDS:${PN} = "libbase libcutils binder libion expat fastcv-noship"
 
 MAJOR_KV = "${@d.getVar('PREFERRED_VERSION_linux-msm', True)}"
 
@@ -63,10 +63,10 @@ EXTRA_OECONF +=' --enable-target-${SOC_FAMILY}="yes" \
                  --with-fastcv-headers=${STAGING_INCDIR}/fastcv \
 '
 
-FILES_${PN}-dbg  = "${libdir}/.debug/*"
-FILES_${PN}      = "${libdir}/*.so ${libdir}/*.so.* ${libdir}/*.so.*.*.* ${sysconfdir}/* ${bindir}/* ${libdir}/pkgconfig/*"
-FILES_${PN}-dev  = "${libdir}/*.la ${includedir}"
-do_install_append() {
+FILES:${PN}-dbg  = "${libdir}/.debug/*"
+FILES:${PN}      = "${libdir}/*.so ${libdir}/*.so.* ${libdir}/*.so.*.*.* ${sysconfdir}/* ${bindir}/* ${libdir}/pkgconfig/*"
+FILES:${PN}-dev  = "${libdir}/*.la ${includedir}"
+do_install:append() {
     oe_runmake DESTDIR="${D}/" LIBVER="${LV}" install
     mkdir -p ${D}${includedir}/mm-core
     mkdir -p ${D}${includedir}/libstagefrighthw
@@ -74,17 +74,17 @@ do_install_append() {
     install -m 0644 ${S}/libstagefrighthw/*.h ${D}${includedir}/libstagefrighthw
 }
 
-do_install_append_apq8053() {
+do_install:append_apq8053() {
     install -m 0755 ${WORKDIR}/msm8953-version.sh -D ${D}${sysconfdir}/init.d/msm8953-version.sh
 }
 
-pkg_postinst_${PN}_apq8053 () {
+pkg_postinst:${PN}_apq8053 () {
     [ -n "$D" ] && OPT="-r $D" || OPT="-s"
     # remove all rc.d-links potentially created from alternatives
     update-rc.d $OPT -f msm8953-version.sh remove
     update-rc.d $OPT msm8953-version.sh start 60 2 3 4 5 .
 }
 
-INSANE_SKIP_${PN} += "dev-so"
-INSANE_SKIP_${PN} += "file-rdeps"
+INSANE_SKIP:${PN} += "dev-so"
+INSANE_SKIP:${PN} += "file-rdeps"
 EXCLUDE_FROM_SHLIBS = "1"
