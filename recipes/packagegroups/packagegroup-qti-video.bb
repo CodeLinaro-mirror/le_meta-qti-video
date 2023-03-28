@@ -18,5 +18,5 @@ RDEPENDS:packagegroup-qti-video += " \
 "
 
 RDEPENDS:packagegroup-qti-media = " \
-    media \
+    video-kernel \
 "
