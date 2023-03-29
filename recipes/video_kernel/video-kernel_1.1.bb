@@ -51,4 +51,5 @@ do_deploy() {
 addtask deploy after do_install before do_package
 
 FILES:${PN} += "${base_libdir}/modules/${KERNEL_VERSION}/*"
-
+FILES:${PN} += "${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/*"
+FILES:${PN} += "${sysconfdir}/*"
