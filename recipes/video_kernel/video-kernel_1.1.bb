@@ -38,6 +38,8 @@ do_compile() {
 do_install() {
     install -m 0644 ${WORKDIR}/${BASEMACHINE}/video_load.conf -D ${D}${sysconfdir}/modules-load.d/video_load.conf
     install -m 0644 ${WORKDIR}/vendor/qcom/opensource/video-driver/msm-vidc.ko -D ${D}${base_libdir}/modules/${KERNEL_VERSION}/msm-vidc.ko
+    mkdir -p ${D}${includedir}/vidc/media
+    install -m 0755 ${B}/include/uapi/vidc/media/*.h -D ${D}${includedir}/vidc/media/
 }
 
 do_deploy() {
