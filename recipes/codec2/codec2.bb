@@ -9,6 +9,8 @@ ${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
 DEPENDS += "gbm \
             libcutils \
             libion \
+            liblog \
+            linux-msm-headers \
             libutils \
             media-headers \
             system-core-headers"
@@ -24,7 +26,7 @@ SOLIBS = ".so"
 FILES_SOLIBSDEV = ""
 
 inherit cmake
-
+EXTRA_OECMAKE += " -DCMAKE_INCLUDE_PATH:PATH=${STAGING_INCDIR}/linux-msm/usr/include"
 do_configure[depends] += "virtual/kernel:do_shared_workdir"
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
