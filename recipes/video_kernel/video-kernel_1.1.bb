@@ -31,8 +31,7 @@ do_compile() {
     KERNEL_UAPI_HEADERS_DIR=${STAGING_KERNEL_BUILDDIR} \
     INSTALL_MODULE_HEADERS=1 \
     ./build/build_module.sh \
-    VIDEO_ROOT=${WORKDIR}/vendor/qcom/opensource/video-driver \
-    KBUILD_EXTRA_SYMBOLS=${STAGING_DIR_HOST}/lib/modules/${KERNEL_VERSION}/Module.symvers
+    VIDEO_ROOT=${WORKDIR}/vendor/qcom/opensource/video-driver
 }
 
 do_install() {
@@ -40,6 +39,7 @@ do_install() {
     install -m 0644 ${WORKDIR}/vendor/qcom/opensource/video-driver/msm-vidc.ko -D ${D}${base_libdir}/modules/${KERNEL_VERSION}/msm-vidc.ko
     mkdir -p ${D}${includedir}/vidc/media
     install -m 0755 ${B}/include/uapi/vidc/media/*.h -D ${D}${includedir}/vidc/media/
+    install -m 0755 ${WORKDIR}/vendor/qcom/opensource/video-driver/Module.symvers -D ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/video-driver/Module.symver
 }
 
 do_deploy() {
