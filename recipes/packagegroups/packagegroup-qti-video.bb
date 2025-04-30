@@ -10,13 +10,8 @@ PROVIDES = "${PACKAGES}"
 
 PACKAGES = ' \
     packagegroup-qti-video \
-    packagegroup-qti-media \
 '
 
 RDEPENDS:packagegroup-qti-video += " \
-    ${@bb.utils.contains('COMBINED_FEATURES', 'qti-video', 'packagegroup-qti-media', '', d)} \
-"
-
-RDEPENDS:packagegroup-qti-media = " \
-    video-kernel \
+    ${@bb.utils.contains('COMBINED_FEATURES', 'qti-video', 'video-kernel', '', d)} \
 "
